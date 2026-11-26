@@ -379,7 +379,7 @@ def _format_date(
         else:
             formatted += ":??"
         if second is not None:
-            formatted += f"{second:02}"
+            formatted += f":{second:02}"
         else:
             formatted += ":??"
 
