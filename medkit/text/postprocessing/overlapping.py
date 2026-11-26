@@ -39,7 +39,7 @@ def filter_overlapping_entities(entities: list[Entity]) -> list[Entity]:
     for span, ent in sorted_spans:
         span_start = span[0].start
         span_end = span[-1].end
-        if span_start not in seen_chars and span_end not in seen_chars:
+        if seen_chars.isdisjoint(range(span_start, span_end)):
             seen_chars.update(range(span_start, span_end))
             filtered_entities.append(ent)
     return sorted(filtered_entities, key=lambda ent: ent.spans[0].start)
